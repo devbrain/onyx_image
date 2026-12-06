@@ -28,6 +28,8 @@
 #elif !defined(_MD5_H)
 #define _MD5_H
 
+#include <stddef.h>
+
 #define MD5_DIGEST_LENGTH    16
 
 /* Any 32-bit or wider unsigned integer data type will do */
@@ -47,7 +49,7 @@ typedef struct {
 #endif
 
 PROPER_EXPORT void MD5_Init(MD5_CTX *ctx);
-PROPER_EXPORT void MD5_Update(MD5_CTX *ctx, const void *data, unsigned long size);
+PROPER_EXPORT void MD5_Update(MD5_CTX *ctx, const void *data, size_t size); /* size_t, as OpenSSL's */
 PROPER_EXPORT void MD5_Final(unsigned char *result, MD5_CTX *ctx);
 
 #endif
