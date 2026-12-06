@@ -12,7 +12,7 @@ namespace {
 
 // SGI constants
 constexpr std::uint16_t SGI_MAGIC = 474;
-constexpr std::uint8_t SGI_STORAGE_VERBATIM = 0;
+[[maybe_unused]] constexpr std::uint8_t SGI_STORAGE_VERBATIM = 0;
 constexpr std::uint8_t SGI_STORAGE_RLE = 1;
 constexpr std::size_t SGI_HEADER_SIZE = 512;
 

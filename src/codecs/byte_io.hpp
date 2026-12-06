@@ -6,8 +6,7 @@ namespace onyx_image {
 
 // Little-endian readers
 inline std::uint16_t read_le16(const std::uint8_t* p) {
-    return static_cast<std::uint16_t>(p[0]) |
-           (static_cast<std::uint16_t>(p[1]) << 8);
+    return static_cast<std::uint16_t>(p[0] | (p[1] << 8));
 }
 
 inline std::uint32_t read_le32(const std::uint8_t* p) {
@@ -23,8 +22,7 @@ inline std::int32_t read_le32_signed(const std::uint8_t* p) {
 
 // Big-endian readers
 inline std::uint16_t read_be16(const std::uint8_t* p) {
-    return (static_cast<std::uint16_t>(p[0]) << 8) |
-           static_cast<std::uint16_t>(p[1]);
+    return static_cast<std::uint16_t>((p[0] << 8) | p[1]);
 }
 
 inline std::uint32_t read_be32(const std::uint8_t* p) {

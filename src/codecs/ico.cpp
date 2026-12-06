@@ -50,7 +50,7 @@ struct dib_header {
 
 // Compression types
 constexpr std::uint32_t BI_RGB = 0;
-constexpr std::uint32_t BI_BITFIELDS = 3;
+[[maybe_unused]] constexpr std::uint32_t BI_BITFIELDS = 3;
 
 
 bool parse_ico_header(std::span<const std::uint8_t> data, ico_header& header) {
@@ -438,7 +438,7 @@ decode_result exe_icon_decoder::decode(std::span<const std::uint8_t> data,
     try {
         auto exe = libexe::executable_factory::from_memory(data);
 
-        std::visit([&icons, &options, max_w, max_h](auto& file) {
+        std::visit([&icons, max_w, max_h](auto& file) {
             using T = std::decay_t<decltype(file)>;
 
             if constexpr (std::is_same_v<T, libexe::ne_file> || std::is_same_v<T, libexe::pe_file>) {

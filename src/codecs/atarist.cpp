@@ -435,14 +435,15 @@ decode_result doodle_decoder::decode(std::span<const std::uint8_t> data, surface
 
     // Decode monochrome bitmap (1 bit per pixel, MSB first)
     const int bpp = out == color_output::source ? 1 : out == color_output::rgba ? 4 : 3;
-    std::vector<std::uint8_t> row(static_cast<std::size_t>(width) * bpp);
+    const auto pixel_bytes = static_cast<std::size_t>(bpp);
+    std::vector<std::uint8_t> row(static_cast<std::size_t>(width) * pixel_bytes);
     for (int y = 0; y < height; ++y) {
         const std::uint8_t* src = data.data() + static_cast<std::size_t>(y) * 80;
         for (int x = 0; x < width; ++x) {
             int byte_idx = x / 8;
             int bit_idx = 7 - (x % 8);
             bool pixel = (src[byte_idx] >> bit_idx) & 1; // 1=black, 0=white
-            std::uint8_t* dst = row.data() + static_cast<std::size_t>(x) * bpp;
+            std::uint8_t* dst = row.data() + static_cast<std::size_t>(x) * pixel_bytes;
             if (out == color_output::source) {
                 dst[0] = pixel ? 1 : 0;
             } else {
@@ -800,7 +801,7 @@ bool tiny_stuff_decoder::sniff(std::span<const std::uint8_t> data) noexcept {
     std::size_t content_offset = (mode > 2) ? 4 : 0;
 
     // Verify control and value lengths make sense
-    std::size_t control_length = (data[content_offset + 33] << 8) | data[content_offset + 34];
+    std::size_t control_length = static_cast<std::size_t>((data[content_offset + 33] << 8) | data[content_offset + 34]);
     std::size_t value_length = static_cast<std::size_t>((data[content_offset + 35] << 8) | data[content_offset + 36])
                                << 1;
 
@@ -828,7 +829,7 @@ decode_result tiny_stuff_decoder::decode(std::span<const std::uint8_t> data, sur
     }
 
     // Read control and value lengths
-    std::size_t control_length = (data[content_offset + 33] << 8) | data[content_offset + 34];
+    std::size_t control_length = static_cast<std::size_t>((data[content_offset + 33] << 8) | data[content_offset + 34]);
     std::size_t value_length = static_cast<std::size_t>((data[content_offset + 35] << 8) | data[content_offset + 36])
                                << 1;
 

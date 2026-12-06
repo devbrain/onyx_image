@@ -15,7 +15,7 @@ constexpr std::uint32_t RT_OLD = 0;
 constexpr std::uint32_t RT_STANDARD = 1;
 constexpr std::uint32_t RT_BYTE_ENCODED = 2;
 constexpr std::uint32_t RT_RGB = 3;
-constexpr std::uint32_t RMT_NONE = 0;
+[[maybe_unused]] constexpr std::uint32_t RMT_NONE = 0;
 constexpr std::uint32_t RMT_EQUAL_RGB = 1;
 constexpr std::uint8_t RLE_FLAG = 0x80;
 

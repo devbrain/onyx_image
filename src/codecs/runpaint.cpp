@@ -1,4 +1,5 @@
 #include <onyx_image/codecs/runpaint.hpp>
+#include "byte_io.hpp"
 #include "c64_common.hpp"
 
 namespace onyx_image {
@@ -28,7 +29,7 @@ bool runpaint_decoder::sniff(std::span<const std::uint8_t> data) noexcept {
 
     // Check for valid C64 load address
     if (data.size() >= 2) {
-        std::uint16_t load_addr = data[0] | (data[1] << 8);
+        const std::uint16_t load_addr = read_le16(data.data());
         // Common C64 multicolor load addresses
         if (load_addr != 0x6000 && load_addr != 0x4000 &&
             load_addr != 0x5c00 && load_addr != 0x2000) {

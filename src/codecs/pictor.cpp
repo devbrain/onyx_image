@@ -11,9 +11,9 @@ namespace {
 
 // PICTOR constants
 constexpr std::uint16_t PICTOR_MAGIC = 0x1234;
-constexpr std::uint16_t PAL_NONE = 0;
+[[maybe_unused]] constexpr std::uint16_t PAL_NONE = 0;
 constexpr std::uint16_t PAL_CGA = 1;
-constexpr std::uint16_t PAL_PCJR = 2;
+[[maybe_unused]] constexpr std::uint16_t PAL_PCJR = 2;
 constexpr std::uint16_t PAL_EGA = 3;
 constexpr std::uint16_t PAL_VGA = 4;
 
@@ -398,7 +398,7 @@ decode_result pictor_decoder::decode(std::span<const std::uint8_t> data,
         // EGA planar mode: 4 planes, 1 bit per pixel per plane
         // Each plane is stored contiguously, then combined to get 4-bit color index
         for (int y = 0; y < info.height; y++) {
-            std::fill(row_buffer.begin(), row_buffer.end(), 0);
+            std::fill(row_buffer.begin(), row_buffer.end(), std::uint8_t{0});
             int dest_y = info.height - 1 - y;  // Flip to top-down
 
             for (int plane = 0; plane < 4; plane++) {

@@ -90,7 +90,7 @@ inline bool setup_surface(surface& surf, int w, int h, color_output out) {
     if (!surf.set_size(w, h, fmt)) return false;
     if (out == color_output::source) {
         std::uint8_t pal[16 * 3];
-        for (int i = 0; i < 16; ++i) {
+        for (std::size_t i = 0; i < 16; ++i) {
             pal[i * 3 + 0] = static_cast<std::uint8_t>((PALETTE[i] >> 16) & 0xff);
             pal[i * 3 + 1] = static_cast<std::uint8_t>((PALETTE[i] >> 8) & 0xff);
             pal[i * 3 + 2] = static_cast<std::uint8_t>(PALETTE[i] & 0xff);
@@ -127,7 +127,8 @@ inline void write_index_pixel(surface& surf, int x, int y, std::uint8_t index, c
 // (<=256); if there are more, falls back to rgb888. Returns false on failure.
 inline bool emit_rgb_framebuffer(surface& surf, const std::uint32_t* rgb,
                                  int w, int h, color_output out) {
-    const std::size_t count = static_cast<std::size_t>(w) * static_cast<std::size_t>(h);
+    const auto width = static_cast<std::size_t>(w);
+    const std::size_t count = width * static_cast<std::size_t>(h);
 
     if (out == color_output::source) {
         // Build a small palette of unique colours (<=256).
@@ -150,8 +151,9 @@ inline bool emit_rgb_framebuffer(surface& surf, const std::uint32_t* rgb,
         }
         if (!overflow) {
             if (!surf.set_size(w, h, pixel_format::indexed8)) return false;
-            std::vector<std::uint8_t> pal(static_cast<std::size_t>(n) * 3);
-            for (int k = 0; k < n; ++k) {
+            const auto palette_size = static_cast<std::size_t>(n);
+            std::vector<std::uint8_t> pal(palette_size * 3);
+            for (std::size_t k = 0; k < palette_size; ++k) {
                 pal[k * 3 + 0] = static_cast<std::uint8_t>((colors[k] >> 16) & 0xff);
                 pal[k * 3 + 1] = static_cast<std::uint8_t>((colors[k] >> 8) & 0xff);
                 pal[k * 3 + 2] = static_cast<std::uint8_t>(colors[k] & 0xff);
@@ -159,7 +161,7 @@ inline bool emit_rgb_framebuffer(surface& surf, const std::uint32_t* rgb,
             surf.set_palette_size(n);
             surf.write_palette(0, pal);
             for (int y = 0; y < h; ++y) {
-                surf.write_pixels(0, y, w, &indices[static_cast<std::size_t>(y) * w]);
+                surf.write_pixels(0, y, w, &indices[static_cast<std::size_t>(y) * width]);
             }
             return true;
         }
@@ -169,8 +171,9 @@ inline bool emit_rgb_framebuffer(surface& surf, const std::uint32_t* rgb,
     const bool rgba = out == color_output::rgba;
     if (!surf.set_size(w, h, rgba ? pixel_format::rgba8888 : pixel_format::rgb888)) return false;
     for (int y = 0; y < h; ++y) {
+        const std::uint32_t* row = rgb + static_cast<std::size_t>(y) * width;
         for (int x = 0; x < w; ++x) {
-            const std::uint32_t c = rgb[static_cast<std::size_t>(y) * w + x];
+            const std::uint32_t c = row[x];
             if (rgba) {
                 std::uint8_t px[4] = {
                     static_cast<std::uint8_t>((c >> 16) & 0xff),

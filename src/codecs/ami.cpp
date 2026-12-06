@@ -1,4 +1,5 @@
 #include <onyx_image/codecs/ami.hpp>
+#include "byte_io.hpp"
 #include "c64_common.hpp"
 
 #include <algorithm>
@@ -74,7 +75,7 @@ bool ami_decoder::sniff(std::span<const std::uint8_t> data) noexcept {
     if (data.size() < 2) {
         return false;
     }
-    std::uint16_t load_addr = data[0] | (data[1] << 8);
+    const std::uint16_t load_addr = read_le16(data.data());
     if (load_addr != 0x4000) {
         return false;
     }

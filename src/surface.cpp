@@ -40,7 +40,7 @@ bool memory_surface::set_size(int width, int height, pixel_format format) {
 
     try {
         pixels_.resize(total_size);
-        std::fill(pixels_.begin(), pixels_.end(), 0);
+        std::fill(pixels_.begin(), pixels_.end(), std::uint8_t{0});
     } catch (const std::bad_alloc&) {
         return false;
     }
@@ -94,7 +94,7 @@ void memory_surface::set_palette_size(int count) {
         return;
     }
     palette_.resize(static_cast<std::size_t>(count) * 3);
-    std::fill(palette_.begin(), palette_.end(), 0);
+    std::fill(palette_.begin(), palette_.end(), std::uint8_t{0});
 }
 
 void memory_surface::write_palette(int start, std::span<const std::uint8_t> colors) {

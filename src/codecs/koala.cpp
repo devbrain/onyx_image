@@ -1,4 +1,5 @@
 #include <onyx_image/codecs/koala.hpp>
+#include "byte_io.hpp"
 #include "c64_common.hpp"
 
 #include <algorithm>
@@ -84,7 +85,7 @@ bool is_gg_koala(std::span<const std::uint8_t> data) {
 
     // Check for load address - must be a valid C64 address
     if (data.size() >= 2) {
-        std::uint16_t load_addr = data[0] | (data[1] << 8);
+        const std::uint16_t load_addr = read_le16(data.data());
         // Common Koala load addresses
         if (load_addr != 0x6000 && load_addr != 0x4000 &&
             load_addr != 0x2000 && load_addr != 0x5c00) {
